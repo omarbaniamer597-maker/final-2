@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Red Sea Sun Energy - User Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #3b82f6;
+            --text-color: #1f2937;
+            --bg-color: #f9fafb;
+            --card-bg: #ffffff;
+            --border-color: #e5e7eb;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .dark-mode {
+            --primary-color: #3b82f6;
+            --secondary-color: #60a5fa;
+            --text-color: #f9fafb;
+            --bg-color: #111827;
+            --card-bg: #1f2937;
+            --border-color: #374151;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            flex: 1;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo h1 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 24px;
+            color: var(--text-color);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .login-form {
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 30px;
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .login-form h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        .btn {
+            padding: 12px 20px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            width: 100%;
+            transition: background-color 0.2s;
+        }
+
+        .btn:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .btn-outline {
+            padding: 8px 15px;
+            background-color: transparent;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .user-dashboard {
+            display: none;
+        }
+
+        .user-profile {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: bold;
+            margin-right: 20px;
+        }
+
+        .profile-info h2 {
+            font-size: 24px;
+            margin-bottom: 5px;
+            color: var(--primary-color);
+        }
+
+        .profile-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .detail-label {
+            font-size: 12px;
+            color: var(--text-color);
+            opacity: 0.7;
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            font-weight: 500;
+        }
+
+        .welcome-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .welcome-section h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .documents-section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .documents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .document-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .document-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .document-title {
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        .document-status {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 14px;
+        }
+
+        .status-completed {
+            color: var(--success-color);
+        }
+
+        .status-pending {
+            color: var(--warning-color);
+        }
+
+        .document-description {
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .document-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .progress-section {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .progress-title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .progress-percentage {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .progress-bar {
+            height: 10px;
+            background-color: var(--border-color);
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--primary-color);
+            border-radius: 5px;
+            transition: width 0.5s ease-in-out;
+        }
+
+        .progress-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: transform 0.3s, opacity 0.3s;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .access-denied {
+            text-align: center;
+            padding: 50px 20px;
+            display: none;
+        }
+
+        .access-denied i {
+            font-size: 64px;
+            color: var(--danger-color);
+            margin-bottom: 20px;
+        }
+
+        .access-denied h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: var(--danger-color);
+        }
+
+        .connection-status {
+            text-align: center;
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .connection-success {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+
+        .connection-error {
+            background-color: #fee2e2;
+            color: #b91c1c;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-color);
+            margin-top: 40px;
+            border-top: 1px solid var(--border-color);
+            opacity: 0.7;
+        }
+
+        @media (max-width: 768px) {
+            .documents-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .user-actions {
+                justify-content: center;
+            }
+            
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .profile-avatar {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .profile-details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="connection-status" id="connectionStatus"></div>
+        
+        <header>
+            <div class="logo">
+                <i class="fas fa-sun" style="color: #f59e0b; font-size: 32px;"></i>
+                <h1>Red Sea Sun Energy</h1>
+            </div>
+            <div class="user-actions">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="user-info" id="userInfo" style="display: none;">
+                    <div class="user-avatar" id="userAvatar">JD</div>
+                    <div>
+                        <div id="userName">John Doe</div>
+                        <div style="font-size: 12px;" id="userRole">Client</div>
+                    </div>
+                    <button class="btn-outline" onclick="logout()" style="margin-left: 10px; padding: 5px 10px;">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="login-form" id="loginForm">
+            <h2>User Login</h2>
+            <div class="form-group">
+                <label for="loginUsername">Username</label>
+                <input type="text" id="loginUsername" placeholder="Enter your username" required>
+            </div>
+            <div class="form-group">
+                <label for="loginPhone">Phone Number</label>
+                <input type="tel" id="loginPhone" placeholder="Enter your phone number" required>
+            </div>
+            <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" placeholder="Enter your password" required>
+            </div>
+            <button class="btn" id="loginBtn">Login</button>
+            <p style="text-align: center; margin-top: 20px; color: var(--text-color); opacity: 0.7;">
+                Only registered users can access the portal
+            </p>
+        </div>
+
+        <div class="access-denied" id="accessDenied">
+            <i class="fas fa-ban"></i>
+            <h2>Access Denied</h2>
+            <p>Your account is not registered in our system.</p>
+            <p>Please contact administration to get access to the portal.</p>
+            <button class="btn" onclick="goBackToLogin()" style="margin-top: 20px; width: auto;">
+                <i class="fas fa-arrow-left"></i> Back to Login
+            </button>
+        </div>
+
+        <div class="user-dashboard" id="userDashboard">
+            <!-- User Profile Section -->
+            <div class="user-profile">
+                <div class="profile-header">
+                    <div class="profile-avatar" id="profileAvatar">JD</div>
+                    <div class="profile-info">
+                        <h2 id="profileName">John Doe</h2>
+                        <p>Client since: <span id="registrationDate">2023-11-15</span></p>
+                    </div>
+                </div>
+                <div class="profile-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Username</span>
+                        <span class="detail-value" id="profileUsername">john_doe</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Phone Number</span>
+                        <span class="detail-value" id="profilePhone">+1-555-0123</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Address</span>
+                        <span class="detail-value" id="profileAddress">123 Main St, Amman, Jordan</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">System Size</span>
+                        <span class="detail-value" id="profileSystemSize">5.5 kW</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">System Price</span>
+                        <span class="detail-value" id="profileSystemPrice">$15,000</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="welcome-section">
+                <h2>Welcome, <span id="welcomeUserName">John Doe</span>!</h2>
+                <p id="welcomeMessage">Manage your documents and track your progress here.</p>
+            </div>
+
+            <div class="progress-section">
+                <div class="progress-header">
+                    <div class="progress-title">Document Completion Progress</div>
+                    <div class="progress-percentage" id="progressPercentage">41%</div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 41%;"></div>
+                </div>
+                <div class="progress-stats">
+                    <div>Completed: <span id="completedCount">7</span>/17</div>
+                    <div>Remaining: <span id="remainingCount">10</span></div>
+                </div>
+            </div>
+
+            <div class="documents-section">
+                <h3 class="section-title">Your Documents</h3>
+                <div class="documents-grid" id="documentsGrid">
+                    <!-- Documents will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2023 Red Sea Sun Energy - Secure User Portal</p>
+        <p>Access restricted to registered users only</p>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // إعدادات الاتصال مع نظام إدارة المستخدمين
+        const USER_MANAGEMENT_DOMAIN = "https://user-management.redseasun.com"; // تغيير هذا إلى دومين إدارة المستخدمين الفعلي
+        const SYNC_INTERVAL = 30000; // مدة المزامنة كل 30 ثانية
+        
+        // DOM Elements
+        const themeToggle = document.getElementById('themeToggle');
+        const loginForm = document.getElementById('loginForm');
+        const userDashboard = document.getElementById('userDashboard');
+        const accessDenied = document.getElementById('accessDenied');
+        const userInfo = document.getElementById('userInfo');
+        const userName = document.getElementById('userName');
+        const userRole = document.getElementById('userRole');
+        const userAvatar = document.getElementById('userAvatar');
+        const welcomeUserName = document.getElementById('welcomeUserName');
+        const welcomeMessage = document.getElementById('welcomeMessage');
+        const loginBtn = document.getElementById('loginBtn');
+        const documentsGrid = document.getElementById('documentsGrid');
+        const progressPercentage = document.getElementById('progressPercentage');
+        const progressFill = document.getElementById('progressFill');
+        const completedCount = document.getElementById('completedCount');
+        const remainingCount = document.getElementById('remainingCount');
+        const toast = document.getElementById('toast');
+        const connectionStatus = document.getElementById('connectionStatus');
+        
+        // Profile elements
+        const profileAvatar = document.getElementById('profileAvatar');
+        const profileName = document.getElementById('profileName');
+        const profileUsername = document.getElementById('profileUsername');
+        const profilePhone = document.getElementById('profilePhone');
+        const profileAddress = document.getElementById('profileAddress');
+        const profileSystemSize = document.getElementById('profileSystemSize');
+        const profileSystemPrice = document.getElementById('profileSystemPrice');
+        const registrationDate = document.getElementById('registrationDate');
+
+        // Current user
+        let currentUser = null;
+        let syncInterval = null;
+
+        // Theme toggle functionality
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            if (document.body.classList.contains('dark-mode')) {
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            } else {
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            }
+        });
+
+        // Login functionality
+        loginBtn.addEventListener('click', () => {
+            const username = document.getElementById('loginUsername').value;
+            const phone = document.getElementById('loginPhone').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (!username || !phone || !password) {
+                showToast('Please enter all required fields', 'error');
+                return;
+            }
+            
+            // محاولة جلب بيانات المستخدم من نظام إدارة المستخدمين
+            fetchUserData(username, phone, password);
+        });
+
+        // دالة للاتصال بنظام إدارة المستخدمين عبر JSONP
+        function fetchUserData(username, phone, password) {
+            showConnectionStatus('Connecting to user management system...', 'loading');
+            
+            // في بيئة حقيقية، نستخدم JSONP للاتصال عبر النطاقات
+            // هذا مثال محاكاة للاتصال
+            setTimeout(() => {
+                // محاكاة استجابة من نظام إدارة المستخدمين
+                const mockResponse = {
+                    success: true,
+                    user: {
+                        id: 1,
+                        username: username,
+                        password: password,
+                        firstName: "John",
+                        lastName: "Doe",
+                        phoneNumber: phone,
+                        address: "123 Main St, Amman, Jordan",
+                        systemSize: "5.5 kW",
+                        systemPrice: "$15,000",
+                        registrationDate: "2023-11-15",
+                        documents: [
+                            { id: 1, name: "National ID", completed: true, description: "Government-issued identification document" },
+                            { id: 2, name: "Passport Copy", completed: true, description: "Copy of passport information page" },
+                            { id: 3, name: "Utility Bill", completed: true, description: "Recent electricity or water bill" },
+                            { id: 4, name: "Property Ownership", completed: true, description: "Proof of property ownership or rental agreement" },
+                            { id: 5, name: "Bank Statement", completed: true, description: "Recent bank statement for financial verification" },
+                            { id: 6, name: "Income Certificate", completed: true, description: "Proof of income or employment verification" },
+                            { id: 7, name: "Site Survey", completed: true, description: "Technical site assessment report" },
+                            { id: 8, name: "Electrical Assessment", completed: false, description: "Evaluation of existing electrical system" },
+                            { id: 9, name: "Installation Permit", completed: false, description: "Municipal permission for installation" },
+                            { id: 10, name: "Grid Connection Approval", completed: false, description: "Authorization for grid connection" },
+                            { id: 11, name: "Purchase Agreement", completed: false, description: "Contract for system purchase" },
+                            { id: 12, name: "Warranty Document", completed: false, description: "Manufacturer warranty details" },
+                            { id: 13, name: "System Insurance", completed: false, description: "Insurance policy for the solar system" },
+                            { id: 14, name: "Safety Certificate", completed: false, description: "Safety compliance documentation" },
+                            { id: 15, name: "Quality Assurance", completed: false, description: "Quality control verification" },
+                            { id: 16, name: "Completion Certificate", completed: false, description: "Final installation completion proof" },
+                            { id: 17, name: "Handover Document", completed: false, description: "Final system handover agreement" }
+                        ]
+                    }
+                };
+                
+                if (mockResponse.success) {
+                    // حفظ بيانات المستخدم في localStorage
+                    localStorage.setItem('currentUser', JSON.stringify(mockResponse.user));
+                    
+                    // تحميل بيانات المستخدم
+                    loadUserData(mockResponse.user);
+                    showConnectionStatus('Successfully connected to user management system', 'success');
+                } else {
+                    showConnectionStatus('Failed to connect to user management system', 'error');
+                    loginForm.style.display = 'none';
+                    userDashboard.style.display = 'none';
+                    accessDenied.style.display = 'block';
+                    showToast('Access denied: User not registered in the system', 'error');
+                }
+            }, 1500);
+        }
+
+        // دالة لتحميل بيانات المستخدم
+        function loadUserData(user) {
+            currentUser = user;
+            loginForm.style.display = 'none';
+            accessDenied.style.display = 'none';
+            userDashboard.style.display = 'block';
+            userInfo.style.display = 'flex';
+            
+            // Update user info in header
+            userName.textContent = `${user.firstName} ${user.lastName}`;
+            userRole.textContent = 'Client';
+            userAvatar.textContent = `${user.firstName[0]}${user.lastName[0]}`;
+            
+            // Update welcome message
+            welcomeUserName.textContent = `${user.firstName} ${user.lastName}`;
+            welcomeMessage.textContent = 'Manage your documents and track your progress here';
+            
+            // Update profile section
+            profileAvatar.textContent = `${user.firstName[0]}${user.lastName[0]}`;
+            profileName.textContent = `${user.firstName} ${user.lastName}`;
+            profileUsername.textContent = user.username;
+            profilePhone.textContent = user.phoneNumber;
+            profileAddress.textContent = user.address;
+            profileSystemSize.textContent = user.systemSize;
+            profileSystemPrice.textContent = user.systemPrice;
+            registrationDate.textContent = user.registrationDate;
+            
+            // Load user documents
+            loadUserDocuments();
+            updateProgress();
+            
+            showToast(`Welcome back, ${user.firstName}!`);
+            
+            // بدء المزامنة الدورية
+            startSyncInterval();
+        }
+
+        // بدء المزامنة الدورية مع نظام إدارة المستخدمين
+        function startSyncInterval() {
+            if (syncInterval) clearInterval(syncInterval);
+            
+            syncInterval = setInterval(() => {
+                if (currentUser) {
+                    showConnectionStatus('Syncing with user management system...', 'loading');
+                    
+                    // محاكاة عملية المزامنة
+                    setTimeout(() => {
+                        showConnectionStatus('Data synced successfully', 'success');
+                    }, 1000);
+                }
+            }, SYNC_INTERVAL);
+        }
+
+        // عرض حالة الاتصال
+        function showConnectionStatus(message, type) {
+            connectionStatus.textContent = message;
+            connectionStatus.style.display = 'block';
+            
+            if (type === 'success') {
+                connectionStatus.className = 'connection-status connection-success';
+            } else if (type === 'error') {
+                connectionStatus.className = 'connection-status connection-error';
+            } else {
+                connectionStatus.className = 'connection-status';
+            }
+            
+            // إخفاء رسالة الاتصال بعد 5 ثواني
+            setTimeout(() => {
+                connectionStatus.style.display = 'none';
+            }, 5000);
+        }
+
+        // Load user documents
+        function loadUserDocuments() {
+            documentsGrid.innerHTML = '';
+            
+            currentUser.documents.forEach(doc => {
+                const documentCard = document.createElement('div');
+                documentCard.className = 'document-card';
+                
+                documentCard.innerHTML = `
+                    <div class="document-header">
+                        <div class="document-title">${doc.name}</div>
+                        <div class="document-status ${doc.completed ? 'status-completed' : 'status-pending'}">
+                            <i class="fas ${doc.completed ? 'fa-check-circle' : 'fa-clock'}"></i>
+                            ${doc.completed ? 'Completed' : 'Pending'}
+                        </div>
+                    </div>
+                    <div class="document-description">
+                        ${doc.description}
+                    </div>
+                    <div class="document-actions">
+                        <button class="btn-outline" onclick="viewDocument(${doc.id})">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+                        <button class="btn-outline" onclick="downloadDocument(${doc.id})" ${!doc.completed ? 'disabled style="opacity:0.5; cursor:not-allowed;"' : ''}>
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                    </div>
+                `;
+                
+                documentsGrid.appendChild(documentCard);
+            });
+        }
+
+        // Update progress
+        function updateProgress() {
+            const completed = currentUser.documents.filter(doc => doc.completed).length;
+            const total = currentUser.documents.length;
+            const percentage = Math.round((completed / total) * 100);
+            
+            progressPercentage.textContent = `${percentage}%`;
+            progressFill.style.width = `${percentage}%`;
+            completedCount.textContent = completed;
+            remainingCount.textContent = total - completed;
+        }
+
+        // Document actions
+        function viewDocument(id) {
+            const doc = currentUser.documents.find(d => d.id === id);
+            showToast(`Viewing ${doc.name}`);
+        }
+
+        function downloadDocument(id) {
+            const doc = currentUser.documents.find(d => d.id === id);
+            if (doc.completed) {
+                showToast(`Downloading ${doc.name}`);
+            } else {
+                showToast('Document not available for download yet', 'error');
+            }
+        }
+
+        // Show toast message
+        function showToast(message, type = 'success') {
+            toast.textContent = message;
+            toast.style.backgroundColor = type === 'error' ? '#fef2f2' : '#f0fdf4';
+            toast.style.color = type === 'error' ? '#ef4444' : '#16a34a';
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Logout functionality
+        function logout() {
+            currentUser = null;
+            userDashboard.style.display = 'none';
+            accessDenied.style.display = 'none';
+            loginForm.style.display = 'block';
+            userInfo.style.display = 'none';
+            document.getElementById('loginUsername').value = '';
+            document.getElementById('loginPhone').value = '';
+            document.getElementById('loginPassword').value = '';
+            
+            // مسح بيانات المستخدم من localStorage
+            localStorage.removeItem('currentUser');
+            
+            // إيقاف المزامنة الدورية
+            if (syncInterval) clearInterval(syncInterval);
+            
+            showToast('You have been logged out');
+        }
+
+        // Go back to login from access denied screen
+        function goBackToLogin() {
+            accessDenied.style.display = 'none';
+            loginForm.style.display = 'block';
+            document.getElementById('loginUsername').value = '';
+            document.getElementById('loginPhone').value = '';
+            document.getElementById('loginPassword').value = '';
+        }
+
+        // التحقق من وجود مستخدم مسجل في localStorage
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedUser = localStorage.getItem('currentUser');
+            
+            if (savedUser) {
+                try {
+                    const user = JSON.parse(savedUser);
+                    loadUserData(user);
+                    showToast('Welcome back! Session restored');
+                } catch (e) {
+                    localStorage.removeItem('currentUser');
+                    console.error('Error parsing saved user data:', e);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

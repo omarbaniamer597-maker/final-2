@@ -1,0 +1,11 @@
+project/
+│
+├── admin/
+│   ├── admin.php
+│   └── db.php   ← (ممكن تخليه مشترك)
+│
+├── user/
+│   ├── user.php
+│   └── db.php   ← (نفسه أو تربطه بمسار admin/db.php)
+│
+└── database.sql
